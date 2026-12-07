@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Hermes",
+  "description": "Ticket queue monitoring and customer Teams notifications for LiveTime.",
+  "version": "1.0",
+  "icons": {
+    "48": "Hermeslogo2.png"
+  },
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "Hermeslogo2.png",
+    "default_title": "Hermes queue monitoring is off"
+  },
+  "host_permissions": [
+    "https://support.wmed.edu/*",
+    "https://hephaestus.slicepop.dev/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fearstofathom.mp3"],
+      "matches": ["https://support.wmed.edu/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://support.wmed.edu/LiveTime/WebObjects/*"],
+      "exclude_matches": [
+        "https://support.wmed.edu/LiveTime/WebObjects/LiveTime.woa/wa/LookupRequest?*"
+      ],
+      "js": ["sweetalert2.all.min.js", "ticketMonitor.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://support.wmed.edu/LiveTime/WebObjects/LiveTime.woa/wa/LookupRequest?*"
+      ],
+      "js": ["notificationRequest.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

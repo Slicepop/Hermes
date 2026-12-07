@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Privacy Policy</title>
+  <style>
+    body { max-width: 820px; margin: 48px auto; padding: 0 20px; color: #1f2937; font: 16px/1.65 system-ui, sans-serif; }
+    h1, h2 { line-height: 1.25; }
+    h2 { margin-top: 1.5em; }
+    a { color: #075985; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hermes Privacy Policy</h1>
+    <p><strong>Effective date:</strong> November 24, 2026<br><strong>Last updated:</strong> November 24, 2026</p>
+    <p>Hermes ("the extension") is an internal browser extension for monitoring LiveTime service requests and optionally notifying customers through Microsoft Teams. It is designed for authorized users of the Western Michigan University Homer Stryker M.D. School of Medicine ("WMed") Service Desk.</p>
+
+    <h2>Information the extension handles</h2>
+    <p>When you use Hermes, it may handle:</p>
+    <ul>
+      <li><strong>LiveTime account and session information:</strong> the LiveTime account information and authenticated browser session used to make requests to <code>support.wmed.edu</code>.</li>
+      <li><strong>Service request data:</strong> request IDs, subjects, titles, and status or visibility information displayed or accessed in LiveTime.</li>
+      <li><strong>Technician information:</strong> a LiveTime client ID and email address used to identify the technician making a notification.</li>
+      <li><strong>Monitoring state:</strong> whether monitoring is enabled and the ID of the monitored tab.</li>
+      <li><strong>Temporary session data:</strong> the technician client ID and email may be stored in browser <code>sessionStorage</code> for the duration of the LiveTime browser session.</li>
+    </ul>
+    <p>Hermes stores only the monitoring state and monitored tab ID with <code>chrome.storage.local</code>. It does not use browser history, local cookies, or account data outside the LiveTime websites where the extension is active.</p>
+
+    <h2>How information is used</h2>
+    <p>Hermes uses this information only to monitor the LiveTime queue, display alerts for incoming service requests, open associated tickets, determine whether a note is public or private, send an opted-in Teams notification, and maintain the queue-monitoring state.</p>
+    <p>The ticket subject, request ID, technician client ID, and technician email are sent to <code>hephaestus.slicepop.dev</code> only when a LiveTime user chooses to send a customer notification.</p>
+
+    <h2>Information sharing</h2>
+    <p>Hermes does not sell user data or use it for advertising. It sends data only to services required for its features:</p>
+    <ul>
+      <li><strong>WMed LiveTime:</strong> <code>support.wmed.edu</code></li>
+      <li><strong>Hermes notification service:</strong> <code>hephaestus.slicepop.dev</code></li>
+    </ul>
+    <p>No browser browsing history or unrelated website content is collected. Data is not shared with advertisers, data brokers, or information resellers.</p>
+
+    <h2>Storage and retention</h2>
+    <ul>
+      <li>Monitoring state and tab ID are retained in Chrome local extension storage until changed or browser profile data is cleared.</li>
+      <li>Technician client ID and email are retained in LiveTime page session storage until the session ends or browser session data is cleared.</li>
+      <li>Hermes does not maintain a separate extension database for request or user information.</li>
+      <li>Service data may continue to be retained by WMed LiveTime and the Hephaestus notification service according to their operational retention practices.</li>
+    </ul>
+
+    <h2>Security</h2>
+    <p>Hermes uses HTTPS for network connections and relies on the authenticated LiveTime browser session for access to LiveTime information. Hermes does not intentionally collect passwords or payment information.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Storage:</strong> saves whether monitoring is enabled and identifies the monitored tab.</li>
+      <li><strong>Host access to LiveTime:</strong> reads and interacts with authorized LiveTime pages and APIs.</li>
+      <li><strong>Host access to Hephaestus:</strong> sends an opted-in Teams notification request.</li>
+    </ul>
+
+    <h2>Children and sensitive information</h2>
+    <p>Hermes is an internal workplace tool and is not directed to children. Users must not enter information into alerts or notifications that is unnecessary for their service-desk work.</p>
+
+    <h2>Updates</h2>
+    <p>This policy may be updated when the extension's features or data practices change. The effective date will be revised and the latest policy will remain available at the public URL supplied in the Chrome Web Store listing.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions or data requests, contact the WMed Service Desk or the organization that operates the Hermes extension through the support channel published in the Chrome Web Store listing:</p>
+    <p><a href="https://support.wmed.edu/">https://support.wmed.edu/</a></p>
+
+    <h2>Chrome Limited Use</h2>
+    <p>Use of information received through Google or Chrome APIs is limited to providing or improving the extension's stated user-facing features. Hermes does not use such information for personalized advertising, does not transfer it to advertising platforms or data brokers, and does not use it for credit, lending, or unrelated purposes. Information is transferred or used only as necessary for the extension's features, for legal compliance, or for security purposes.</p>
+  </main>
+</body>
+</html>
