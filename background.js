@@ -1,5 +1,6 @@
 const SERVICE_MANAGER_URL =
   "https://support.wmed.edu/LiveTime/WebObjects/LiveTime.woa";
+const TICKET_ALERT_ICON = "Hermeslogo2-on-strong-glow-yellow.png";
 
 function canMonitorTab(tab) {
   return (
@@ -10,10 +11,13 @@ function canMonitorTab(tab) {
 
 async function updateActionIndicator(isMonitoring, connectionStatus) {
   const isConnected = isMonitoring && connectionStatus === "connected";
+  const { ticketAlert } = await chrome.storage.session.get("ticketAlert");
   await chrome.action.setIcon({
-    path: isConnected
-      ? "Hermeslogo2-on-strong-glow-navy.png"
-      : "Hermeslogo2.png",
+    path: ticketAlert
+      ? TICKET_ALERT_ICON
+      : isConnected
+        ? "Hermeslogo2-on-strong-glow-navy.png"
+        : "Hermeslogo2.png",
   });
   await chrome.action.setTitle({
     title: !isMonitoring
@@ -34,7 +38,10 @@ async function openQueueAndStartMonitoring() {
     monitoring: "true",
     tabId: tab.id,
   });
-  await chrome.storage.session.set({ connectionStatus: "connecting" });
+  await chrome.storage.session.set({
+    connectionStatus: "connecting",
+    ticketAlert: false,
+  });
   await updateActionIndicator(true, "connecting");
 
   try {
@@ -105,7 +112,7 @@ async function toggleMonitoring(tab) {
     tabId: tab.id,
   });
   const connectionStatus = nextMonitoring ? "connecting" : "disconnected";
-  await chrome.storage.session.set({ connectionStatus });
+  await chrome.storage.session.set({ connectionStatus, ticketAlert: false });
   await updateActionIndicator(nextMonitoring, connectionStatus);
 
   try {
@@ -158,7 +165,10 @@ chrome.tabs.onUpdated.addListener((updatedTabId, changeInfo) => {
 
       return Promise.all([
         chrome.storage.local.set({ monitoring: "false" }),
-        chrome.storage.session.set({ connectionStatus: "disconnected" }),
+        chrome.storage.session.set({
+          connectionStatus: "disconnected",
+          ticketAlert: false,
+        }),
       ]).then(() => updateActionIndicator(false, "disconnected"));
     })
     .catch((error) => {
@@ -193,6 +203,32 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true;
   }
 
+  if (request.event === "ticketAlert") {
+    chrome.storage.local
+      .get(["monitoring", "tabId"])
+      .then(async ({ monitoring, tabId }) => {
+        if (
+          typeof request.active !== "boolean" ||
+          monitoring !== "true" ||
+          sender.tab?.id !== tabId
+        ) {
+          sendResponse({ accepted: false });
+          return;
+        }
+        await chrome.storage.session.set({ ticketAlert: request.active });
+        const { connectionStatus } = await chrome.storage.session.get(
+          "connectionStatus",
+        );
+        await updateActionIndicator(true, connectionStatus);
+        sendResponse({ accepted: true });
+      })
+      .catch((error) => {
+        console.error("Failed to update the ticket alert indicator:", error);
+        sendResponse({ accepted: false });
+      });
+    return true;
+  }
+
   if (request.event === "pageLoad") {
     chrome.storage.local.get(["monitoring", "tabId"], (result) => {
       const { monitoring, tabId } = result;
@@ -215,7 +251,10 @@ chrome.tabs.onRemoved.addListener((closedTabId) => {
     if (monitoring === "true" && tabId === closedTabId) {
       Promise.all([
         chrome.storage.local.set({ monitoring: "false" }),
-        chrome.storage.session.set({ connectionStatus: "disconnected" }),
+        chrome.storage.session.set({
+          connectionStatus: "disconnected",
+          ticketAlert: false,
+        }),
       ])
         .then(() => updateActionIndicator(false, "disconnected"))
         .catch((error) => {
