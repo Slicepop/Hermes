@@ -230,8 +230,8 @@ async function openAlertSoundSettings() {
 document.addEventListener(
   "click",
   (event) => {
-    const button = document.querySelector("#openalertDisplay1002356");
-    if (!(event.target instanceof Node) || !button?.contains(event.target)) {
+    const target = document.querySelector(".modalDialog");
+    if (!(event.target instanceof Node) || !target?.contains(event.target)) {
       return;
     }
 
